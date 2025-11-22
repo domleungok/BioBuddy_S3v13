@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F.3 Biology 1st Term Revision</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --secondary: #e8f5e9;
+            --accent: #ff6f00;
+            --text: #333;
+            --white: #ffffff;
+            --error: #d32f2f;
+            --success: #388e3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; }
+        h2 { color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 0.5rem; }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-outline { background-color: white; border: 2px solid var(--primary); color: var(--primary); }
+
+        /* Sections */
+        .section { display: none; animation: fadeIn 0.3s ease-in; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Study Notes Accordion */
+        details {
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px;
+            cursor: pointer;
+            background-color: var(--secondary);
+            font-weight: bold;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after { content: '+'; font-size: 1.2rem; }
+        details[open] summary::after { content: '-'; }
+        
+        .note-content { padding: 15px; border-top: 1px solid #ddd; }
+        .highlight { color: var(--accent); font-weight: bold; }
+        ul { padding-left: 20px; }
+
+        /* Quiz UI */
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text { font-size: 1.2rem; margin-bottom: 20px; font-weight: 600; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover { border-color: var(--primary); background-color: var(--secondary); }
+        
+        .option-btn.correct { background-color: var(--success); color: white; border-color: var(--success); }
+        .option-btn.wrong { background-color: var(--error); color: white; border-color: var(--error); }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .next-btn {
+            margin-top: 20px;
+            background-color: var(--accent);
+            color: white;
+            display: none;
+            width: 100%;
+        }
+
+        .result-screen { text-align: center; }
+        .score-display { font-size: 3rem; color: var(--primary); font-weight: bold; margin: 20px 0; }
+
+        /* Responsive */
+        @media (min-width: 600px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🧬 F.3 Biology 1TE Revision</h1>
+    <p>St. Stephen's College Syllabus Coverage</p>
+</header>
+
+<div class="container">
+    <div class="nav-buttons">
+        <button class="btn btn-primary" onclick="switchTab('notes')">📖 Study Notes</button>
+        <button class="btn btn-outline" onclick="switchTab('quiz')">❓ Quick Quiz</button>
+    </div>
+
+    <!-- STUDY NOTES SECTION -->
+    <div id="notes" class="section active">
+        
+        <details>
+            <summary>1. The Scientific Method</summary>
+            <div class="note-content">
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li><span class="highlight">Independent Variable:</span> The factor you change (e.g., temperature, light colour).</li>
+                    <li><span class="highlight">Dependent Variable:</span> The factor you measure (e.g., heart rate, height of seedling).</li>
+                    <li><span class="highlight">Controlled Variables:</span> Factors kept the same to ensure a fair test.</li>
+                </ul>
+                <p><strong>Control Set-up:</strong> Identical to the experimental set-up except the factor under investigation is ABSENT. It proves the result is due to the factor being tested.</p>
+                <p><strong>Hypothesis:</strong> A proposed explanation that must be <span class="highlight">testable</span>.</p>
+            </div>
+        </details>
+
+        <details>
+            <summary>2. Characteristics of Life</summary>
+            <div class="note-content">
+                <p>All living organisms share these characteristics:</p>
+                <ul>
+                    <li><strong>Nutrition:</strong> Obtaining food for energy and growth.</li>
+                    <li><strong>Respiration:</strong> Breaking down food to release energy.</li>
+                    <li><strong>Excretion:</strong> Removal of <span class="highlight">metabolic wastes</span> (e.g., urea, CO2). Note: Faeces is egestion, NOT excretion.</li>
+                    <li><strong>Sensitivity:</strong> Reacting to changes (stimuli).</li>
+                    <li><strong>Movement:</strong> Animals move whole body; plants move parts.</li>
+                    <li><strong>Growth:</strong> Permanent increase in size/mass.</li>
+                    <li><strong>Reproduction:</strong> Producing offspring.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>3. Biomolecules & Nutrition</summary>
+            <div class="note-content">
+                <p><strong>Organic vs Inorganic:</strong></p>
+                <ul>
+                    <li><span class="highlight">Organic:</span> Contains Carbon (e.g., Carbohydrates, Lipids, Proteins, Nucleic Acids/DNA).</li>
+                    <li><span class="highlight">Inorganic:</span> Water, Minerals.</li>
+                </ul>
+                <p><strong>Carbohydrates:</strong></p>
+                <ul>
+                    <li>Elements: C, H, O.</li>
+                    <li>Function: Primary energy source.</li>
+                    <li>Storage: <span class="highlight">Glycogen</span> in humans (liver/muscles), Starch in plants.</li>
+                    <li><strong>Cellulose:</strong> Dietary fibre (protective food substance) found in plant cell walls.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>4. Plant Physiology Experiments</summary>
+            <div class="note-content">
+                <p><strong>Seed Germination Conditions:</strong></p>
+                <ul>
+                    <li>Required: <span class="highlight">Water, Oxygen, Warmth</span> (WOW).</li>
+                    <li>Usually NOT required: Light (most seeds germinate underground).</li>
+                </ul>
+                <p><strong>Van Helmont's Experiment:</strong></p>
+                <ul>
+                    <li>He grew a willow tree for 5 years.</li>
+                    <li>Result: Tree gained massive mass, soil lost almost nothing.</li>
+                    <li>Conclusion: Plants do not "eat" soil. Mass comes from water (and CO2, though he didn't know that yet).</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>5. Heart Rate Investigations</summary>
+            <div class="note-content">
+                <p><strong>Exercise:</strong> Heart rate increases with exercise intensity to supply more oxygen/glucose to muscles.</p>
+                <p><strong>Temperature (Water Fleas):</strong> Heart rate increases as temperature rises (up to a limit), because metabolic reactions speed up.</p>
+            </div>
+        </details>
+
+    </div>
+
+    <!-- QUIZ SECTION -->
+    <div id="quiz" class="section">
+        <div id="quiz-start" class="quiz-card">
+            <h2>Ready to test yourself?</h2>
+            <p>The system will generate <strong>8 random questions</strong> from the 2022-2024 Exam Database.</p>
+            <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div id="quiz-interface" class="quiz-card" style="display:none;">
+            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+            <div id="question-container">
+                <div class="question-text" id="question-text">Question goes here</div>
+                <div class="options-grid" id="options-container">
+                    <!-- Options generated by JS -->
+                </div>
+            </div>
+            <div class="feedback" id="feedback"></div>
+            <button class="btn next-btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <div id="quiz-result" class="quiz-card result-screen" style="display:none;">
+            <h2>Quiz Complete!</h2>
+            <p>Your Score:</p>
+            <div class="score-display" id="final-score">0 / 8</div>
+            <p id="score-message"></p>
+            <button class="btn btn-primary" onclick="startQuiz()">Try Again (New Questions)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- DATABASE ---
+    // Derived from 2022-23 and 2023-24 F.3 Bio 1TE Papers
+    const questionBank = [
+        {
+            q: "Which of the following is a correct statement about a 'Control Set-up'?",
+            options: [
+                "It is identical to the experimental set-up but lacks the factor under investigation.",
+                "It is completely different from the experimental set-up.",
+                "It is not necessary for most scientific experiments.",
+                "It contains double the amount of the factor under investigation."
+            ],
+            a: 0
+        },
+        {
+            q: "In an experiment testing if oxygen is needed for seed germination, which two set-ups should be compared?",
+            options: [
+                "One in light and one in dark.",
+                "One with water and one without water.",
+                "One with oxygen and one without oxygen (all other factors same).",
+                "One at 20°C and one at 40°C."
+            ],
+            a: 2
+        },
+        {
+            q: "Which of the following is NOT a characteristic of all living organisms?",
+            options: [
+                "Excretion",
+                "Reproduction",
+                "Breathing (with lungs)",
+                "Sensitivity"
+            ],
+            a: 2 // Breathing is a mechanism, Respiration is the characteristic. Plants don't breathe.
+        },
+        {
+            q: "Which of the following is considered a 'protective food substance'?",
+            options: [
+                "Lipids",
+                "Carbohydrates",
+                "Vitamins",
+                "Starch"
+            ],
+            a: 2
+        },
+        {
+            q: "Which statement about plants is correct?",
+            options: [
+                "Plants do not move.",
+                "Plants do not excrete.",
+                "Plants are autotrophs (make their own food).",
+                "Plants do not respire."
+            ],
+            a: 2
+        },
+        {
+            q: "Which of the following is an example of an organic substance?",
+            options: [
+                "Water",
+                "Minerals",
+                "Nucleic Acids (DNA)",
+                "Carbon Dioxide"
+            ],
+            a: 2
+        },
+        {
+            q: "Which of the following is an example of excretion?",
+            options: [
+                "Getting rid of faeces.",
+                "Getting rid of urea.",
+                "Eating food.",
+                "Absorbing water."
+            ],
+            a: 1
+        },
+        {
+            q: "Excess carbohydrates in humans are stored in the liver and muscles as:",
+            options: [
+                "Starch",
+                "Cellulose",
+                "Glycogen",
+                "Fatty Acids"
+            ],
+            a: 2
+        },
+        {
+            q: "In a scientific investigation, the variable that you measure is called the:",
+            options: [
+                "Independent variable",
+                "Dependent variable",
+                "Controlled variable",
+                "Hypothesis"
+            ],
+            a: 1
+        },
+        {
+            q: "Van Helmont's experiment with the willow tree proved that:",
+            options: [
+                "Plants eat soil to grow.",
+                "Plants need light to germinate.",
+                "Plants do not gain most of their mass from soil.",
+                "Plants lose mass over time."
+            ],
+            a: 2
+        },
+        {
+            q: "What are the elements present in a carbohydrate molecule?",
+            options: [
+                "Carbon, Hydrogen, Nitrogen",
+                "Carbon, Hydrogen, Oxygen",
+                "Carbon, Oxygen, Iron",
+                "Hydrogen, Oxygen, Nitrogen"
+            ],
+            a: 1
+        },
+        {
+            q: "Why is faeces NOT considered metabolic waste?",
+            options: [
+                "It is toxic.",
+                "It is produced by chemical reactions in cells.",
+                "It is undigested food, not produced by cell metabolism.",
+                "It is a liquid."
+            ],
+            a: 2
+        },
+        {
+            q: "In the water flea experiment, what happened to the heart rate as temperature increased from 10°C to 30°C?",
+            options: [
+                "It decreased.",
+                "It stayed the same.",
+                "It increased.",
+                "It stopped completely."
+            ],
+            a: 2
+        },
+        {
+            q: "Which of the following is a controlled variable when testing the effect of light colour on plant growth?",
+            options: [
+                "The colour of the light.",
+                "The height of the seedlings after 3 days.",
+                "The amount of water given to each plant.",
+                "The hypothesis."
+            ],
+            a: 2
+        },
+        {
+            q: "Cellulose is an important source of which dietary component for humans?",
+            options: [
+                "Energy",
+                "Dietary Fibre",
+                "Protein",
+                "Fats"
+            ],
+            a: 1
+        },
+        {
+            q: "A hypothesis must be:",
+            options: [
+                "Always correct.",
+                "Testable by experiment.",
+                "A known fact.",
+                "Approved by a teacher."
+            ],
+            a: 1
+        },
+        {
+            q: "Which of the following is NOT a biomolecule?",
+            options: [
+                "Protein",
+                "Lipid",
+                "Carbon Dioxide",
+                "Carbohydrate"
+            ],
+            a: 2
+        },
+        {
+            q: "What is the main function of carbohydrates?",
+            options: [
+                "To provide energy.",
+                "To build muscles.",
+                "To transport oxygen.",
+                "To make bones."
+            ],
+            a: 0
+        },
+        {
+            q: "Which apparatus is best for measuring a specific volume of water (e.g., 200mL)?",
+            options: [
+                "Beaker",
+                "Measuring Cylinder",
+                "Test tube",
+                "Watch glass"
+            ],
+            a: 1
+        },
+        {
+            q: "If seeds do not germinate in set-ups without water, what is the conclusion?",
+            options: [
+                "Light is necessary.",
+                "Water is necessary for germination.",
+                "Oxygen is necessary.",
+                "Soil is necessary."
+            ],
+            a: 1
+        }
+    ];
+
+    // --- APP LOGIC ---
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    const QUIZ_LENGTH = 8;
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        
+        // Update buttons
+        const btns = document.querySelectorAll('.nav-buttons .btn');
+        if(tabId === 'notes') {
+            btns[0].className = 'btn btn-primary';
+            btns[1].className = 'btn btn-outline';
+        } else {
+            btns[0].className = 'btn btn-outline';
+            btns[1].className = 'btn btn-primary';
+        }
+    }
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function startQuiz() {
+        // Reset state
+        score = 0;
+        currentQuestionIndex = 0;
+        
+        // Shuffle and pick 8
+        const shuffled = shuffleArray([...questionBank]);
+        currentQuestions = shuffled.slice(0, QUIZ_LENGTH);
+        
+        // UI updates
+        document.getElementById('quiz-start').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'none';
+        document.getElementById('quiz-interface').style.display = 'block';
+        
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const qData = currentQuestions[currentQuestionIndex];
+        
+        // Update Progress
+        const progressPct = ((currentQuestionIndex) / QUIZ_LENGTH) * 100;
+        document.getElementById('progress').style.width = `${progressPct}%`;
+        
+        // Render Text
+        document.getElementById('question-text').textContent = `${currentQuestionIndex + 1}. ${qData.q}`;
+        
+        // Render Options
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        
+        qData.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            container.appendChild(btn);
+        });
+
+        // Reset Feedback
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        // Disable all buttons
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+
+        const correctIndex = currentQuestions[currentQuestionIndex].a;
+        const feedback = document.getElementById('feedback');
+
+        if (selectedIndex === correctIndex) {
+            btnElement.classList.add('correct');
+            feedback.textContent = "✅ Correct!";
+            feedback.style.color = "var(--success)";
+            score++;
+        } else {
+            btnElement.classList.add('wrong');
+            buttons[correctIndex].classList.add('correct'); // Show right answer
+            feedback.textContent = "❌ Incorrect.";
+            feedback.style.color = "var(--error)";
+        }
+
+        feedback.style.display = 'block';
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < QUIZ_LENGTH) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-interface').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        document.getElementById('final-score').textContent = `${score} / ${QUIZ_LENGTH}`;
+        
+        const msg = document.getElementById('score-message');
+        const percentage = (score / QUIZ_LENGTH) * 100;
+        
+        if (percentage === 100) msg.textContent = "🏆 Perfect! You are ready for the exam!";
+        else if (percentage >= 75) msg.textContent = "👍 Great job! Just a few revisions needed.";
+        else if (percentage >= 50) msg.textContent = "🤔 Good effort. Review the notes again.";
+        else msg.textContent = "📚 Keep studying! You can do this.";
+    }
+</script>
+
+</body>
+</html>
